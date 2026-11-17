@@ -5,6 +5,11 @@ const Home = () => {
     return (
         <View>
            <Text>HomeScrean</Text> 
+           <Text>HomeScrean</Text> 
+           <Text>HomeScrean</Text> 
+           <Text>HomeScrean</Text> 
+           <Text>HomeScrean</Text> 
+           <Text>HomeScrean</Text> 
         </View>
     );
 }
