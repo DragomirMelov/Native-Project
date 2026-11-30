@@ -4,7 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 const Profile = () => {
     return (
         <View>
-            <Text>Profile</Text>
+            <Text>Profile test</Text>
         </View>
     );
 }
