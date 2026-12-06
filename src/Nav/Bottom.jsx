@@ -15,7 +15,8 @@ export const Bottom = () => {
 
   return (
     <Tab.Navigator>
-      <Tab.Screen name="MainTab" component={HomeNav} 
+      <Tab.Screen name="Discover" component={HomeNav} 
+       screenOptions={{ headerShown: false }}
       options={{
         tabBarIcon: ({color,size}) => <Ionicons name='home' color={color} size={size}/>
     }} />

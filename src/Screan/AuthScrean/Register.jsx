@@ -1,24 +1,26 @@
-import { View, Text, TextInput, StyleSheet, Button } from 'react-native'
-import React, { useState } from 'react'
+import { View, Text, TextInput, StyleSheet, Button, TouchableOpacity } from 'react-native'
+import React, { useContext, useState } from 'react'
+import { ValueContext } from '../../Context/Provider'
+import { Link } from '@react-navigation/native'
 
-export default function Register() {
+export default function Register({ navigation }) {
     const [text, setText] = useState({
         name: "", // Changed "Name" to "name" (lowercase is standard)
         email: "",
         password: "",
         confirmPassword: ""
     })
-
+   const {AuthRegis} = useContext(ValueContext)
     const onChangeText = (name, value) => {
         setText(state => ({
             ...state,
             [name]: value
         }))
     }
-
-    const submitHandler = () => {
-        console.log(text) // Now it will log a clean object!
+    const SubmitHandler = () => {
+        AuthRegis(text.email,text.password,text.name);
     }
+
 
     return (
         <View style={styles.container}>
@@ -58,9 +60,14 @@ export default function Register() {
             />
 
             <Button
-                onPress={submitHandler}
+                onPress={SubmitHandler}
                 title="Submit"
             />
+                    <TouchableOpacity onPress={() => navigation.navigate('Login')}>
+                <Text style={{ color: 'blue', textAlign: 'center', marginTop: 20 }}>
+                    Already have an account? Go to Login
+                </Text>
+            </TouchableOpacity>
         </View>
     )
 }

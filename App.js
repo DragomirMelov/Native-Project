@@ -5,14 +5,17 @@ import Home from './src/Screan/Home';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import Root from './src/Nav/Root';
 import { Bottom } from './src/Nav/Bottom';
+import Provider from './src/Context/Provider';
 
 export default function App() {
 const Stack = createNativeStackNavigator();
 
   return (
+    <Provider>
     <NavigationContainer>
     <Bottom/>
     </NavigationContainer>        
+    </Provider>
   );
 }
 

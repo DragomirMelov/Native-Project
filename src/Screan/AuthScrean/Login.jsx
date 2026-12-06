@@ -1,7 +1,8 @@
-import { View, Text, TextInput, StyleSheet, Button } from 'react-native'
-import React, { useState } from 'react'
+import { View, Text, TextInput, StyleSheet, Button, TouchableOpacity } from 'react-native'
+import React, { useContext, useState } from 'react'
+import { ValueContext } from '../../Context/Provider'
 
-export default function Login() {
+export default function Login({ navigation }) {
     // 1. Dynamic state object with just email and password
     const [text, setText] = useState({
         email: "",
@@ -15,10 +16,10 @@ export default function Login() {
             [name]: value
         }))
     }
-
+   const {Login} = useContext(ValueContext)
     // 3. Submit handler
     const submitHandler = () => {
-        console.log(text)
+        Login(text.email,text.password)
     }
 
     return (
@@ -46,6 +47,11 @@ export default function Login() {
                 onPress={submitHandler}
                 title="Submit"
             />
+            <TouchableOpacity onPress={() => navigation.navigate('Register')}>
+                <Text style={{ color: 'blue', textAlign: 'center', marginTop: 20 }}>
+                    Already have an account? Go to Register
+                </Text>
+            </TouchableOpacity>
         </View>
     )
 }
