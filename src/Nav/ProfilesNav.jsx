@@ -15,10 +15,12 @@ const ProfilesNav = () => {
 
 
     return (
-    <Stack.Navigator >
-        {auth
-    ?<Stack.Screen name='Auth' component={Auth}/>
-    :<Stack.Screen name="Profile" component={Profile} />}
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+        {auth ? (
+            <Stack.Screen name="Profile" component={Profile} />
+        ) : (
+            <Stack.Screen name='Auth' component={Auth}/>
+        )}
     </Stack.Navigator> 
     );
 }

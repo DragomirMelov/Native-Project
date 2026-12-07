@@ -1,10 +1,11 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback,useContext } from 'react';
 import { 
     View, Text, StyleSheet, Image, ScrollView, 
     ActivityIndicator, TouchableOpacity, Alert 
 } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { placesApi } from '../api';
+import { ValueContext } from '../Context/Provider'; // ✅ Import Context
 
 export default function PlaceDetailScreen({ route, navigation }) {
     // ✅ 1. Receive the data passed via route parameters (Master-Detail)
@@ -13,6 +14,8 @@ export default function PlaceDetailScreen({ route, navigation }) {
     const [place, setPlace] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+        const { userData } = useContext(ValueContext);
+
 
     // Fetch the single place data
     const fetchPlace = async () => {
@@ -77,6 +80,9 @@ export default function PlaceDetailScreen({ route, navigation }) {
         );
     }
 
+        const isOwner = userData?.id === place.user_id;
+        console.log("Current User ID:", userData?.id);
+        console.log("Post Owner ID:", place.user_id);
     return (
         <ScrollView style={styles.container}>
             {/* Image Header */}
@@ -102,13 +108,16 @@ export default function PlaceDetailScreen({ route, navigation }) {
 
                 <Text style={styles.sectionTitle}>Description</Text>
                 <Text style={styles.description}>{place.description || "No description provided."}</Text>
-
                 {/* Action Buttons (PUT and DELETE) */}
+
+            {/* ✅ 2. Wrap the View in the isOwner condition! */}
+                {isOwner && (
+
                 <View style={styles.actions}>
                     <TouchableOpacity 
                         style={[styles.button, styles.editButton]}
                         // ✅ Navigate to Edit screen, passing the place ID
-                        onPress={() => navigation.navigate('EditPlace', { placeId: place.id })}
+                        onPress={() => navigation.navigate('Edit', { placeId: place.id })}
                     >
                         <Text style={styles.buttonText}>Edit</Text>
                     </TouchableOpacity>
@@ -120,6 +129,7 @@ export default function PlaceDetailScreen({ route, navigation }) {
                         <Text style={styles.buttonText}>Delete</Text>
                     </TouchableOpacity>
                 </View>
+                )}
             </View>
         </ScrollView>
     );

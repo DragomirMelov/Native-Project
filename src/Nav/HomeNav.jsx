@@ -6,6 +6,7 @@ import Home from '../Screan/Home';
 import { Ionicons } from '@expo/vector-icons';
 import Profile from '../Screan/Profile';
 import PlaceDetailScreen from '../Screan/PlaceDetailScreen';
+import EditPostScreen from '../Screan/EditPostScreen';
 
 const HomeNav = () => {
     const Stack = createNativeStackNavigator();
@@ -32,6 +33,11 @@ const HomeNav = () => {
             options={{ title: 'Details' }} 
         />
     <Stack.Screen name="Profile" component={Profile} />
+                   <Stack.Screen 
+            name="Edit" 
+            component={EditPostScreen} 
+              options={{ title: 'Edit' }} 
+        />
     </Stack.Navigator> 
     );
 }

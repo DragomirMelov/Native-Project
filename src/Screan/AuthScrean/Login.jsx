@@ -49,7 +49,7 @@ export default function Login({ navigation }) {
             />
             <TouchableOpacity onPress={() => navigation.navigate('Register')}>
                 <Text style={{ color: 'blue', textAlign: 'center', marginTop: 20 }}>
-                    Already have an account? Go to Register
+                     Go to Register
                 </Text>
             </TouchableOpacity>
         </View>

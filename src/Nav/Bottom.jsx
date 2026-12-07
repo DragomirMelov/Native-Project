@@ -24,9 +24,9 @@ export const Bottom = () => {
       options={{
         tabBarIcon: ({color,size}) => <Ionicons name='person' color={color} size={size}/>
     }} />
-      <Tab.Screen name="CatalogTab" component={CartNav}  
+      <Tab.Screen name="MakePost" component={CartNav}  
       options={{
-        tabBarIcon: ({color,size}) => <Ionicons name='cart' color={color} size={size}/>
+        tabBarIcon: ({color,size}) => <Ionicons name="add-circle-outline" color={color} size={size} />
     }} />
     </Tab.Navigator>
 
