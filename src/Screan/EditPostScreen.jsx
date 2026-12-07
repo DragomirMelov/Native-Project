@@ -7,18 +7,17 @@ import {
 import * as ImagePicker from 'expo-image-picker';
 import { Picker } from '@react-native-picker/picker';
 import Slider from '@react-native-community/slider';
-import DateTimePicker from '@react-native-community/datetimepicker';
+// ✅ DateTimePicker import removed
 import { api, placesApi } from '../api'; 
 
 export default function EditPostScreen({ route, navigation }) {
-    // ✅ Get the ID passed from the Detail Screen
     const { placeId } = route.params; 
 
     const [form, setForm] = useState({
         title: "",
         location: "",
         category: "Landmark",
-        date: new Date(),
+        date: "", // Will just hold the original string from the DB
         rating: 3,
         description: "",
         image_url: ""
@@ -27,28 +26,18 @@ export default function EditPostScreen({ route, navigation }) {
     const [localImageUri, setLocalImageUri] = useState(null);
     const [isFetching, setIsFetching] = useState(true);
     const [isSubmitting, setIsSubmitting] = useState(false);
-    const [showDatePicker, setShowDatePicker] = useState(false);
+    // ✅ showDatePicker state removed
 
-    // 1. Fetch the existing data on load
     useEffect(() => {
         const loadData = async () => {
             try {
-                // Using the API function we fixed earlier
                 const data = await placesApi.getById(placeId); 
                 if (data) {
-                                        let parsedDate = new Date();
-                    if (data.date) {
-                        const tempDate = new Date(data.date);
-                        // If the date is valid, use it. Otherwise, fallback to today.
-                        if (!isNaN(tempDate.getTime())) {
-                            parsedDate = tempDate;
-                        }
-                    }
                     setForm({
                         title: data.title || "",
                         location: data.location || "",
                         category: data.category || "Landmark",
-                        date: parsedDate, 
+                        date: data.date || "", // ✅ Just save the raw string, no parsing!
                         rating: data.rating || 3,
                         description: data.description || "",
                         image_url: data.image_url || ""
@@ -69,7 +58,6 @@ export default function EditPostScreen({ route, navigation }) {
         setForm(prev => ({ ...prev, [name]: value }));
     };
 
-    // Image Picker Logic
     const pickImage = async () => {
         const permissionResult = await ImagePicker.requestMediaLibraryPermissionsAsync();
         if (permissionResult.granted === false) {
@@ -90,9 +78,7 @@ export default function EditPostScreen({ route, navigation }) {
         }
     };
 
-    // 2. Submit the updated data
     const handleSubmit = async () => {
-        // Same Validation Rules
         if (form.title.trim().length < 3) {
             Alert.alert("Validation Error", "Title must be at least 3 characters long.");
             return;
@@ -111,7 +97,6 @@ export default function EditPostScreen({ route, navigation }) {
         try {
             let finalImageUrl = form.image_url;
 
-            // If a new local image was picked, upload it
             if (localImageUri) {
                 const fileName = `place_${Date.now()}.jpg`;
                 const response = await fetch(localImageUri);
@@ -123,23 +108,19 @@ export default function EditPostScreen({ route, navigation }) {
 
                 finalImageUrl = `${api.defaults.baseURL}/storage/v1/object/public/places/${fileName}`;
             }
-               const safeDate = form.date instanceof Date && !isNaN(form.date.getTime()) 
-                ? form.date 
-                : new Date();
 
-            // Prepare payload
+            // ✅ No more Date formatting! Just send the string back.
             const payload = {
                 ...form,
                 image_url: finalImageUrl,
-                date: safeDate.toISOString().split('T')[0], // ✅ Safe to use now
+                // date: form.date is already in the payload via ...form
                 rating: Math.round(form.rating)
             };
 
-            // ✅ CALL UPDATE (PATCH) INSTEAD OF CREATE
             await placesApi.update(placeId, payload);
             
             Alert.alert("Success", "Post updated successfully!");
-            navigation.goBack(); // Go back to the detail screen (which will auto-refresh)
+            navigation.goBack(); 
 
         } catch (error) {
             console.error(error);
@@ -167,7 +148,6 @@ export default function EditPostScreen({ route, navigation }) {
                 
                 <Text style={styles.headerTitle}>Edit Post</Text>
 
-                {/* --- IMAGE SECTION --- */}
                 <Text style={styles.label}>Image</Text>
                 
                 <TouchableOpacity style={styles.imagePickerBtn} onPress={pickImage}>
@@ -196,7 +176,6 @@ export default function EditPostScreen({ route, navigation }) {
                     />
                 )}
 
-                {/* --- REST OF THE FORM --- */}
                 <Text style={styles.label}>Title *</Text>
                 <TextInput
                     style={styles.input}
@@ -227,28 +206,7 @@ export default function EditPostScreen({ route, navigation }) {
                     </Picker>
                 </View>
 
-                <Text style={styles.label}>Date Visited</Text>
-                <TouchableOpacity style={styles.input} onPress={() => setShowDatePicker(true)}>
-                    <Text style={{ color: '#1C1C1E' }}>{
-                        form.date instanceof Date && !isNaN(form.date.getTime()) 
-                            ? form.date.toLocaleDateString() 
-                            : 'Select Date'
-                        }</Text>
-                </TouchableOpacity>
-                {showDatePicker && (
-                    <DateTimePicker
-                     value={form.date instanceof Date && !isNaN(form.date.getTime()) ? form.date : new Date()}
-                        mode="date"
-                        display="default"
-                        onChange={
-                            (event, selectedDate) => {
-                            setShowDatePicker(Platform.OS === 'ios'); 
-                            // ✅ Ensure the selected date is valid before saving to state
-                            if (selectedDate && !isNaN(selectedDate.getTime())) {
-                                handleChange('date', selectedDate);
-                        }
-                    />
-                )}
+                {/* ✅ Date Visited section removed entirely */}
 
                 <Text style={styles.label}>Rating: {Math.round(form.rating)} ⭐</Text>
                 <Slider
@@ -274,7 +232,6 @@ export default function EditPostScreen({ route, navigation }) {
                     onChangeText={(val) => handleChange('description', val)}
                 />
 
-                {/* SAVE BUTTON */}
                 <TouchableOpacity 
                     style={[styles.submitBtn, isSubmitting && { opacity: 0.7 }]} 
                     onPress={handleSubmit}
