@@ -1,7 +1,10 @@
 #🌍 TravelDiary 
 
 ##📦 Download APK
-⬇️ **Download the APK here** => https://expo.dev/accounts/dragomelovs-team/projects/courseproject/builds/1fa075fb-2b84-444d-8c2b-6e9ec612756a
+⬇️ **Download the APK here** => 
+https://expo.dev/accounts/dragomelovs-team/projects/courseproject/builds/18665503-7c97-4597-bca9-1e6096f72235
+dropBox Link
+https://www.dropbox.com/scl/fi/3zgt15ekp1aaqhucxlt7d/application-18665503-7c97-4597-bca9-1e6096f72235.apk?rlkey=ye5oxoidagg8drnfp4ifh2nid&st=l1nig814&dl=0
 
 ##🛠️ How to Install and Run
 
