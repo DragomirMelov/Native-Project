@@ -30,6 +30,8 @@ export default function CreatePost({ navigation }) {
 
     const [isLoading, setIsLoading] = useState(false);
     const [showDatePicker, setShowDatePicker] = useState(false);
+    const [errorMsg, setErrorMsg] = useState(null);
+
 
     const handleChange = (name, value) => {
         setForm(prev => ({ ...prev, [name]: value }));
