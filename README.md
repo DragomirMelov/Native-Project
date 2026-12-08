@@ -112,3 +112,12 @@ When a user logsout, the token is deleted from secure storage.
 | **Security** | Row Level Security (RLS) policies implemented |
 
 ---
+# 7. Data Operations (CRUD)
+
+| Operation | Implementation Details |
+|---|---|
+| **Read (GET)** | Fetched on the Home screen via `placesApi.getAll()`, and on Details via `placesApi.getById(placeId)`. |
+| **Create (POST)** | Implemented in `CreatePost` screen. Image is uploaded to Supabase Storage, then data is sent via `placesApi.create()`. |
+| **Update (PATCH)** | Implemented in `EditPost` screen via `placesApi.update(id, payload)`. |
+| **Delete (DELETE)** | Implemented in Details screen via `placesApi.remove(id)` with a confirmation Alert. |
+| **UI Refresh** | After mutation, `navigation.goBack()` is called. `useFocusEffect` automatically re-fetches fresh data. |
