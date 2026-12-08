@@ -121,3 +121,43 @@ When a user logsout, the token is deleted from secure storage.
 | **Update (PATCH)** | Implemented in `EditPost` screen via `placesApi.update(id, payload)`. |
 | **Delete (DELETE)** | Implemented in Details screen via `placesApi.remove(id)` with a confirmation Alert. |
 | **UI Refresh** | After mutation, `navigation.goBack()` is called. `useFocusEffect` automatically re-fetches fresh data. |
+
+
+
+## 8. Forms & Validation
+
+### Forms Used
+1. Login Form
+2. Registration Form
+3. Create Post Form
+4. Edit Post Form
+
+### Validation Rules
+- **Password Field (Register):** Required, minimum 6 characters, and must match the "Confirm Password" field.
+- **Title Field (Create/Edit):** Required, must be at least 3 characters long.
+- **Location Field (Create/Edit):** Required, cannot be empty.
+- **Image Field:** Requires either a picked image from the gallery or a valid HTTP URL.
+
+---
+
+
+## 9. Native Device Features
+
+| Feature | Implementation |
+|---|---|
+| **Camera / Image Picker** | `expo-image-picker` |
+
+**Usage Description:**
+Used in the `CreatePost` and `EditPost` screens. When the user taps "📸 Pick New Image", the app requests gallery permissions and allows the user to select a photo. The photo is then uploaded to Supabase Storage, and the public URL is saved to the database.
+
+
+
+
+
+## 11. Error & Edge Case Handling
+
+- **Authentication Errors:** Supabase errors (e.g., wrong password, email already in use) are caught and displayed using user-friendly `Alert.alert` popups.
+- **Network/Data Errors:** If the database connection fails, the Home screen displays an error message with a "Retry" button. Forms show loading spinners (`ActivityIndicator`) while submitting.
+- **Empty States:** If the database is empty, the list displays a friendly "No places added yet" message.
+- **Keyboard UX:** `KeyboardAvoidingView` and `ScrollView` are strictly configured on all forms to ensure the keyboard never covers the active input field.
+
