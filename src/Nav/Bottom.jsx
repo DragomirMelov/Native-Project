@@ -22,10 +22,12 @@ export const Bottom = () => {
     }} />
       <Tab.Screen name="ProfileTab" component={ProfilesNav} 
       options={{
+           headerShown: false,
         tabBarIcon: ({color,size}) => <Ionicons name='person' color={color} size={size}/>
     }} />
       <Tab.Screen name="MakePost" component={CartNav}  
       options={{
+           headerShown: false,
         tabBarIcon: ({color,size}) => <Ionicons name="add-circle-outline" color={color} size={size} />
     }} />
     </Tab.Navigator>

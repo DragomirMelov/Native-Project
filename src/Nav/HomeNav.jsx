@@ -31,6 +31,7 @@ const HomeNav = () => {
             name="PlaceDetail" 
             component={PlaceDetailScreen} 
             options={{ title: 'Details' }} 
+            
         />
     <Stack.Screen name="Profile" component={Profile} />
                    <Stack.Screen 

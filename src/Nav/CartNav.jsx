@@ -9,8 +9,9 @@ const CartNav = () => {
 
 
     return (
-    <Stack.Navigator initialRouteName="MainCatalog">
-    <Stack.Screen name="MainCatalog" component={CreatePost} />
+    <Stack.Navigator>
+    <Stack.Screen name="AddPost" component={CreatePost}  screenOptions={{ headerShown: false }} 
+     />
     </Stack.Navigator> 
     );
 }

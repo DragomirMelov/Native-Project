@@ -13,10 +13,11 @@ import DateTimePicker from '@react-native-community/datetimepicker';
 import { ValueContext } from '../Context/Provider'; 
 // ✅ Import api, storage, and placesApi
 import { api, storage, placesApi } from '../api'; 
+import { Ionicons } from '@expo/vector-icons';
 
 export default function CreatePost({ navigation }) {
     // ✅ Get userData from Context
-    const { userData } = useContext(ValueContext);
+    const { userData,auth } = useContext(ValueContext);
 
     const [form, setForm] = useState({
         title: "",
@@ -116,12 +117,29 @@ export default function CreatePost({ navigation }) {
             console.error("Create Post Error:", error);
             Alert.alert("Error", "Failed to create the post.");
             const dbError = error.response?.data?.message || error.message;
+                     const exactError = error.response?.data || error.message;
+            console.log("Supabase Error Details:", JSON.stringify(exactError, null, 2));
             console.log(dbError);
         } finally {
             setIsLoading(false);
         }
     };
+     if (!auth) {
+        return(
+            <View style={styles.container}>
+                <View style={styles.iconCircle}>
+                    <Ionicons name="lock-closed" size={50} color="#007AFF" />
+                </View>
 
+                <Text style={styles.title}>Sign In Required</Text>
+                
+                <Text style={styles.subtitle}>
+                    You need to be logged in to access this feature. Please log in or create a new account to continue.
+                </Text>
+
+            </View>
+        )
+     }else{
     return (
         <KeyboardAvoidingView 
             style={styles.container} 
@@ -226,9 +244,9 @@ export default function CreatePost({ navigation }) {
         </KeyboardAvoidingView>
     );
 }
-
+}
 const styles = StyleSheet.create({
-    // ... your styles are perfectly fine, keep them as they are! ...
+    // ... ТВОИТЕ СЪЩЕСТВУВАЩИ СТИЛОВЕ (не съм ги пипал) ...
     container: { flex: 1, backgroundColor: '#ffffff' },
     scrollContent: { padding: 20, paddingBottom: 50 },
     headerTitle: { fontSize: 24, fontWeight: 'bold', color: '#1C1C1E', marginBottom: 20, textAlign: 'center' },
@@ -242,5 +260,50 @@ const styles = StyleSheet.create({
     pickerContainer: { backgroundColor: '#F5F5F7', borderWidth: 1, borderColor: '#E5E5EA', borderRadius: 12, marginBottom: 16, overflow: 'hidden' },
     slider: { width: '100%', height: 40, marginBottom: 16 },
     submitBtn: { backgroundColor: '#007AFF', borderRadius: 12, paddingVertical: 16, alignItems: 'center', marginTop: 20, shadowColor: '#007AFF', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.3, shadowRadius: 8, elevation: 5 },
-    submitBtnText: { color: '#ffffff', fontSize: 16, fontWeight: 'bold' }
+    submitBtnText: { color: '#ffffff', fontSize: 16, fontWeight: 'bold' },
+
+    // ✅ НОВИТЕ СТИЛОВЕ ЗА ЗАКЛЮЧЕНИЯ ЕКРАН (Добавени са тук)
+    iconCircle: {
+        width: 100,
+        height: 100,
+        borderRadius: 50,
+        backgroundColor: '#E1F5FE',
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginBottom: 20,
+        alignSelf: 'center', // Центрира иконата
+        marginTop: 100,      // Отмества я надолу
+    },
+    title: {
+        fontSize: 24,
+        fontWeight: 'bold',
+        color: '#1C1C1E',
+        marginBottom: 10,
+        textAlign: 'center',
+    },
+    subtitle: {
+        fontSize: 15,
+        color: '#8E8E93',
+        textAlign: 'center',
+        marginBottom: 30,
+        lineHeight: 22,
+        paddingHorizontal: 20,
+    },
+    button: {
+        backgroundColor: '#007AFF',
+        paddingVertical: 15,
+        paddingHorizontal: 40,
+        borderRadius: 12,
+        alignSelf: 'center', // Центрира бутона
+        shadowColor: '#007AFF',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.3,
+        shadowRadius: 8,
+        elevation: 5,
+    },
+    buttonText: {
+        color: '#fff',
+        fontSize: 16,
+        fontWeight: 'bold',
+    }
 });
