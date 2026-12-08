@@ -29,13 +29,15 @@
 
 Available screens or actions: Guests can only access the Authentication Stack. They can view the Login screen or navigate to the Register screen to create an account. They can only view posts, but do not have the right to create, edit, or delete them.
 
-Main sections / tabs: Home Feed, Catalog (Grid), Create Post, Profile.
+### Authenticated User
+
+Main sections / tabs: Home Feed,  Create Post, Profile.
 
 Details screens: Tapping a place opens the Details Screen showing the full image, title, location, date, rating, and description.
 
 Create / Edit / Delete actions: Users can create new posts. They can only edit or delete posts that they have created (enforced by UI conditional rendering and Supabase Row Level Security)
 
-1. Authentication & Session Handling
+## Authentication & Session Handling
 Authentication Flow
 
 When the app starts, the Provider reads the SecureStore to check for an existing token.
@@ -46,8 +48,67 @@ On successful Login/Register, Supabase returns a JWT token, which is saved secur
 
 On Logout, the SecureStore keys are deleted, the state is set to null, and the app automatically redirects back to the Auth Stack.
 
-Session Persistence
+### Session Persistence
 
-How is the user session stored? The JWT token and user data are stored securely using expo-secure-store.
 
-How is automatic login handled? The custom useSecureState hook loads the token on mount. An Axios interceptor automatically attaches the token to every API request, allowing the user to stay logged in even after completely closing the app.
+- **How is the user session stored?** The JWT token and user data are stored securely using `expo-secure-store`.
+- **How is automatic login handled?** The custom `useSecureState` hook loads the token on mount. An Axios interceptor automatically attaches the token to every API request, allowing the user to stay logged in even after completely closing the app.
+
+---
+## 4. Navigation Structure
+
+### Root Navigation Logic
+- In `App.js`, I am using a Bottom Navigator. It contains three navigators, including `HomeNav`—which handles the "Discover" page—as well as the detail and edit screens.
+
+The other two navigators are ProfilesNav and CartNav.
+CartNav is a single-screen navigator used to display the screen for creating a component.
+ProfilesNav contains logic that, if the user is authenticated, hides the two forms within the Auth navigator and displays a screen containing profile information.
+
+The Auth navigator has two screens login and register, they are forms for authentication
+
+### Main Navigation
+- The main app uses a **Bottom Tab Navigator** with 3 sections: Discover, Make Post, and Profile.
+
+### Nested Navigation
+- **Yes.** The Discover Tab and Profile Tab contain nested `Stack Navigators`.
+- **Example:** The Home Stack (`HomeNav.jsx`) includes: `Home` (List) → `PlaceDetail` (Details) → `Edit` (Form). This keeps the bottom tabs visible while navigating through nested screens.
+
+### How is the user session stored?
+The user session is stored securely using expo-secure-store. When a user logs in or registers, Supabase returns a JWT (JSON Web Token) along with the user data. This token is saved in the device's encrypted keychain using a custom hook called useSecureState. We do not use AsyncStorage because sensitive tokens should never be stored in plain text.
+
+### How is automatic login handled after app restart?
+Automatic login is handled through a combination of the custom useSecureState hook and an Axios interceptor:
+
+On App Start: When the app restarts, the Provider component mounts. The useSecureState hook automatically reads the encrypted token from SecureStore.
+
+State Update: If a valid token is found, the global auth state is set to true.
+
+Protected Navigation: The Root.jsx navigator sees that auth is true and automatically bypasses the Login screen, rendering the Main App (Bottom Tabs) directly.
+
+API Requests: An Axios interceptor automatically retrieves the token from SecureStore and attaches it as a Bearer token to every outgoing network request, so the user stays authenticated without ever having to type their password again.
+
+When a user logsout, the token is deleted from secure storage.
+
+## 5. List → Details Flow
+
+### List / Overview Screen
+- **Data displayed:** The Home screen displays a scrollable vertical feed of places (image, title, rating, category).
+- **Interaction:** Users can scroll, use Pull-to-Refresh to get the latest data, or tap on a card to view more.
+
+### Details Screen
+- **Navigation triggered:** `navigation.navigate('PlaceDetail', { placeId: item.id })` is triggered on tap.
+- **Data received:** The Details screen receives the `placeId` via route parameters. It uses this ID to fetch the specific object from the database.
+
+---
+
+## 6. Data Source & Backend
+
+| Property | Value |
+|---|---|
+| **Backend Type** | Real backend (Supabase) |
+| **Database** | PostgreSQL (via Supabase REST API) |
+| **Authentication** | Supabase Auth |
+| **Storage** | Supabase Storage (for post images) |
+| **Security** | Row Level Security (RLS) policies implemented |
+
+---
