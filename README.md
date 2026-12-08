@@ -153,13 +153,13 @@ Used in the `CreatePost` and `EditPost` screens. When the user taps "📸 Pick N
 
 ## 10. Typical User Flow
 
-1.User lands on the Discover (Home) feed and taps 
-2. User Profile the Screen and is greeted with the Register screen.
-3.chooses whether to authenticate via login or registration
-4.After authentication, it proceeds to create a new post.
-5.After making a post, he goes to the "Discover screen."
-6.If he wants to delete or edit his post, he presses on it, and two buttons appear at the bottom of the screen.
-7.You click "Edit," a form appears where you make changes, and after saving, it takes you to the "Discover" screen.
+1.  User lands on the Discover (Home) feed and taps 
+2.  User Profile the Screen and is greeted with the Register screen.
+3.  chooses whether to authenticate via login or registration
+4.  After authentication, it proceeds to create a new post.
+5.  After making a post, he goes to the "Discover screen."
+6.  If he wants to delete or edit his post, he presses on it, and two buttons appear at the bottom of the screen.
+7.  You click "Edit," a form appears where you make changes, and after saving, it takes you to the "Discover" screen.
 8. If you press "Delete," an alert will appear asking if you are sure you want to delete it; if you proceed, you will be taken to the "Discovery screen."
 
 
